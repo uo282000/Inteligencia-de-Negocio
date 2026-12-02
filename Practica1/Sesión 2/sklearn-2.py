@@ -27,6 +27,7 @@ modelos = {
     "Lineal": make_pipeline(
         SelectKBest(score_func=f_regression, k="all"),
         LinearRegression()
+        
     ),
     "SVR": make_pipeline(
         SelectKBest(score_func=f_regression, k="all"),
@@ -57,6 +58,8 @@ for nombre, modelo in modelos.items():
             "MSE: predicciones reunidas": mean_squared_error(y, prediccion),
         }
     )
+    print(nombre)
+    print(mean_squared_error(y, prediccion))
 
 resultados = pd.DataFrame(filas).set_index("modelo")
 print(resultados.round(3))
