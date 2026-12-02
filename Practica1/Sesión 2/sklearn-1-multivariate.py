@@ -39,6 +39,8 @@ modelos = {
         SelectKBest(score_func=f_regression, k=k_variables),
         StandardScaler(),
         SVR(kernel="poly", C=100, epsilon=1) 
+        # SVR(kernel="rbf", C=100, epsilon=1) 
+        # SVR(kernel="linear", C=100, epsilon=1) 
     ),
     "Bosque": make_pipeline(
         SelectKBest(score_func=f_regression, k=k_variables),
