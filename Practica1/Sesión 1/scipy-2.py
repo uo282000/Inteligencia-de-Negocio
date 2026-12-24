@@ -10,6 +10,7 @@ ejes[0].set_title("Densidad")
 ejes[1].plot(x, pareto.cdf(x, 5))
 ejes[1].set_title("Distribución")
 ejes[2].plot(muestras)
+ejes[2].set_title("1000 muestras")
 
 x = np.linspace(1, 4, 1000)
 fig, ejes = plt.subplots(1, 3)

@@ -216,7 +216,7 @@ mostrar([validar(f"kNN · {nombre}", modelo_knn(e), X_train, y_train) for nombre
 # %% [markdown]
 # ## TAREA 3
 # Repite la comparación con la regresión logística (modelo_lr) en lugar del kNN.
-
+mostrar([validar(f"Regresión logística · {nombre}", modelo_lr(e), X_train, y_train) for nombre, e in ESCALADOS])
 # RESPUESTA (¿qué escalado eliges para el kNN y qué considera «parecido»? ¿por qué el escalado influye menos
 # en la regresión logística?):
 #
@@ -240,6 +240,7 @@ mostrar([validar(f"kNN · {nombre}", modelo_knn(e), X_train, y_train) for nombre
 def anadir_derivadas(D):
     D = D.copy()
     # TAREA 4: añade aquí la columna var_saldo
+    D["var_saldo"] = np.log((D["saldo_actual"] + 100) / (D["saldo_hace_3m"] + 100))
     return D
 
 
@@ -366,7 +367,10 @@ mostrar(filas_sel)
 # ## TAREA 6
 # Evalúa el modelo sin las dos variables compradas (sin seleccionar el resto) y calcula el ahorro
 # anual en una cartera de 250.000 clientes.
-
+sin_compradas = X_train.drop(columns=list(COSTE_DATOS))
+pipe_sc = Pipeline(preparacion() + [("modelo", LogisticRegression(max_iter=1000))])
+mostrar([validar("Sin variables compradas", pipe_sc, sin_compradas, y_train)])
+print("Ahorro anual (€):", 0.70 * 250_000)
 # RESPUESTA (¿puede el banco dejar de comprarlas? ¿qué método de selección eliges y por qué? ¿por qué el
 # filtro descarta saldo_hace_3m cuando no existe var_saldo?):
 #

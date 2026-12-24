@@ -25,7 +25,7 @@ y = datos["MEDV"].to_numpy()
 
 modelos = {
     "Lineal": make_pipeline(
-        SelectKBest(score_func=f_regression, k="all"), 
+        SelectKBest(score_func=f_regression, k="all"),
         LinearRegression()
     ),
     "SVR": make_pipeline(

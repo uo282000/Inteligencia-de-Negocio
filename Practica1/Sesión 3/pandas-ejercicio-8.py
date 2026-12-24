@@ -43,12 +43,13 @@ print("\n--- Comparación de modelos (MSE en 10 folds) ---")
 for nombre, modelo in modelos.items():
     # scoring="neg_mean_squared_error" devuelve el MSE en negativo
     puntuaciones = cross_val_score(
-        modelo, selected_X, y, scoring="neg_mean_squared_error", cv=particiones
+        modelo, X, y, scoring="neg_mean_squared_error", cv=particiones
     )
     mse_medio = -puntuaciones.mean()
     print(f"{nombre}: {mse_medio:,.2f}")
 # 5. Opcional: prediga Exited mediante tres clasificadores y compare aciertos.
 # 6. Opcional: sustituya la eliminación por diferentes métodos de imputación.
 # 7. Discuta qué variables influyen en cada predicción. 
-
+corr = X.assign(EstimatedSalary=y).corr()["EstimatedSalary"].drop("EstimatedSalary")
+print(corr.round(3).sort_values(ascending=False))
 # %%
